@@ -12,7 +12,8 @@ cursor = connection.cursor()
 while True:
     print("\n1. View claims")
     print("2. Add customer")
-    print("3. Exit")
+    print("3. Add claim")
+    print("4. Exit")
     choice = input("Choose: ")
 
     if choice == "1":
@@ -31,6 +32,22 @@ while True:
         print("Customer added.")
 
     elif choice == "3":
-        break
+        cursor.execute("SELECT customer_id, name FROM customers")
+        for customer in cursor.fetchall():
+            print(customer)
+
+        customer_id = input("Customer ID: ")
+        description = input("What happened: ")
+        amount = input("Amount: ")
+        cursor.execute(
+            "INSERT INTO claims (customer_id, description, amount, claim_date) "
+            "VALUES (%s, %s, %s, CURDATE())",
+            (customer_id, description, amount)
+        )
+        connection.commit()
+        print("Claim added.")
+
+    elif choice == "4":
+        break      
 
 connection.close()
