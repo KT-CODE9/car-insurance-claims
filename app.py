@@ -14,7 +14,8 @@ while True:
     print("2. Add customer")
     print("3. Add claim")
     print("4. Update claim status")
-    print("5. Exit")
+    print("5. Delete claim")
+    print("6. Exit")
     choice = input("Choose: ")
 
     if choice == "1":
@@ -60,6 +61,16 @@ while True:
         print("Status updated.")
 
     elif choice == "5":
-        break     
+        claim_id = input("Claim ID to delete: ")
+        sure = input("Are you sure? (yes/no): ")
+        if sure == "yes":
+            cursor.execute(
+                "DELETE FROM claims WHERE claim_id = %s",
+                (claim_id,)
+            )
+            connection.commit()
+            print("Claim deleted.")
 
+    elif choice == "6":
+        break
 connection.close()
