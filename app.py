@@ -13,13 +13,15 @@ while True:
     print("\n1. View claims")
     print("2. Add customer")
     print("3. Add claim")
-    print("4. Exit")
+    print("4. Update claim status")
+    print("5. Exit")
     choice = input("Choose: ")
 
     if choice == "1":
         cursor.execute("SELECT * FROM claims")
+        print("claim_id | customer_id | description | amount | date | status")
         for claim in cursor.fetchall():
-            print(claim)
+            print(*claim, sep=" | ")
 
     elif choice == "2":
         name = input("Name: ")
@@ -48,6 +50,16 @@ while True:
         print("Claim added.")
 
     elif choice == "4":
-        break      
+        claim_id = input("Claim ID: ")
+        status = input("New status (Approved/Rejected): ")
+        cursor.execute(
+            "UPDATE claims SET status = %s WHERE claim_id = %s",
+            (status, claim_id)
+        )
+        connection.commit()
+        print("Status updated.")
+
+    elif choice == "5":
+        break     
 
 connection.close()
