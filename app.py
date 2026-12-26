@@ -42,13 +42,17 @@ while True:
         customer_id = input("Customer ID: ")
         description = input("What happened: ")
         amount = input("Amount: ")
-        cursor.execute(
-            "INSERT INTO claims (customer_id, description, amount, claim_date) "
-            "VALUES (%s, %s, %s, CURDATE())",
-            (customer_id, description, amount)
-        )
-        connection.commit()
-        print("Claim added.")
+
+        try:
+            cursor.execute(
+                "INSERT INTO claims (customer_id, description, amount, claim_date) "
+                "VALUES (%s, %s, %s, CURDATE())",
+                (customer_id, description, amount)
+            )
+            connection.commit()
+            print("Claim added.")
+        except mysql.connector.IntegrityError:
+            print("Customer not found. Please try again.")
 
     elif choice == "4":
         claim_id = input("Claim ID: ")
